@@ -94,36 +94,101 @@ function FiltrarLibros(
     if (!Object.hasOwn(FILTRO_TAGS, "search_type")) {
         FILTRO_TAGS.search_type = 0;
     }
-    if (!Object.hasOwn(FILTRO_COLEGIO, "English_Code")) {
-        FILTRO_COLEGIO.English_Code = false;
+    if (!Object.hasOwn(FILTRO_TAGS, "English_Code")) {
+        FILTRO_TAGS.English_Code = false;
     }
-    if (!Object.hasOwn(FILTRO_COLEGIO, "A4")) {
-        FILTRO_COLEGIO.A4 = false;
+    if (!Object.hasOwn(FILTRO_TAGS, "A4")) {
+        FILTRO_TAGS.A4 = false;
     }
-    if (!Object.hasOwn(FILTRO_COLEGIO, "Mini_book")) {
-        FILTRO_COLEGIO.Mini_book = false;
+    if (!Object.hasOwn(FILTRO_TAGS, "Mini_book")) {
+        FILTRO_TAGS.Mini_book = false;
     }
 
-    const COLEGIOS = new enum_colegios;
+    const COLEGIO = new enum_colegios;
     const PRIMER_FILTRO = [];
     const SEGUNDO_FILTRO = [];
 
 
     //En progreso...
 
+    //Se me ocurria que si search type fuese 0 que no buscara nada,
+    //Si era 1 buscaria cualquier coincidencia en el filtro que elegido (sin importar los falsos)
+    //Y si fuese 2 buscaria cualquier coincidencia que tuviera el filtro que eligio y
+    //excluyero los que no (buscaria que coincida con un true pero si tuviese otro tag lo excluiria).
+
+    //Se que lo que es mejor en cuanto a optimización es usar un solo bucle, por ahora quiero
+    //Que este organizado y funcione y despues lo optimizo.
     if (FILTRO_COLEGIO.search_type == 1) {
         for (let i=0; i<LIBROS.length; i++) {
-            if (LIBROS.at(i).is_available(COLEGIOS.ESTRADA)) {
-                PRIMER_FILTRO.push(LIBROS.at(i));
+
+            if (FILTRO_COLEGIO.ESTRADA == true) {
+                if (LIBROS.at(i).is_available(COLEGIO.ESTRADA)) {
+                    PRIMER_FILTRO.push(LIBROS.at(i));
+                }
             }
+            if (FILTRO_COLEGIO.SAN_MARCELO == true) {
+                if (LIBROS.at(i).is_available(COLEGIO.SAN_MARCELO)) {
+                    PRIMER_FILTRO.push(LIBROS.at(i));
+                }                
+            }
+            if (FILTRO_COLEGIO.SAN_LUCAS == true) {
+                if (LIBROS.at(i).is_available(COLEGIO.SAN_LUCAS)) {
+                    PRIMER_FILTRO.push(LIBROS.at(i));
+                }
+            }
+            if (FILTRO_COLEGIO.JOSE_HERNANDEZ == true) {
+                if (LIBROS.at(i).is_available(COLEGIO.JOSE_HERNANDEZ)) {
+                    PRIMER_FILTRO.push(LIBROS.at(i));
+                }
+            }
+
         }
     }
 
     if (FILTRO_TAGS.search_type == 1) {
         for (let i=0; i<LIBROS.length; i++) {
-            if (LIBROS.at(i).is_available(COLEGIOS.ESTRADA)) {
-                PRIMER_FILTRO.push(LIBROS.at(i));
+            if (FILTRO_TAGS.English_Code == true) {
+                if (LIBROS.at(i).is_tag(0)) {
+                    SEGUNDO_FILTRO.push(LIBROS.at(i));
+                }
+            }
+            if (FILTRO_TAGS.A4 == true) {
+                if (LIBROS.at(i).is_tag(1)) {
+                    SEGUNDO_FILTRO.push(LIBROS.at(i));
+                }
+            }
+            if (FILTRO_TAGS.Mini_book == true) {
+                if (LIBROS.at(i).is_tag(2)) {
+                    SEGUNDO_FILTRO.push(LIBROS.at(i));
+                }
             }
         }
     }
+
+    if (FILTRO_COLEGIO.search_type == 1) {
+        if (FILTRO_TAGS.search_type == 1) {
+            let MAYOR = [];
+            let MENOR = [];
+            if (PRIMER_FILTRO.length > SEGUNDO_FILTRO.length) {
+                MAYOR = PRIMER_FILTRO;
+                MENOR = SEGUNDO_FILTRO;
+            } else {
+                MAYOR = SEGUNDO_FILTRO;
+                MENOR = PRIMER_FILTRO;
+            }
+
+            for (let i = 0; i < MAYOR.length; i++) {
+                for (let t = 0; t < MENOR.length; t++) {
+                    // Sabes pensandolo mejor deberias hacer todo dentro de un mismo bucle.
+                }
+            }
+
+
+        } else if (FILTRO_TAGS.search_type == 0) {
+            for (let i = 0; i < PRIMER_FILTRO.length; i++) {
+                LIBROS_FILTRADOS.push(PRIMER_FILTRO.at(i));
+            }
+        }
+    }
+
 }
