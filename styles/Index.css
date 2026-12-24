@@ -1,0 +1,39 @@
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    font-family: Arial, sans-serif;
+    background: #f2f5f9;
+    color: #1f2933;
+}
+
+.icono {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 12px 12px 12px;    
+    border-radius: 20px;
+    color: blue;
+    font-weight: 600;
+    font-size: 20px;
+    transition: transform 0.2s;
+    background: rgba(132, 205, 14, 0.488);
+    border: 1px solid rgb(84, 100, 63);
+    align-items: center;
+}
+
+.icono img {
+    width: 96px;
+    height: 96px;
+}
+
+.icono:hover,
+.icono:focus-visible {
+    transform: translateY(-6px);
+}
+
+.icono:focus-visible {
+    outline: 3px solid #1b4332;
+    outline-offset: 3px;
+}

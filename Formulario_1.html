@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Formulario básico</title>
+        <link rel="stylesheet" href="styles/Forms.css">
+
+    </head>
+
+    <body>
+
+        <div class="links">
+            <nav class="iconos" aria-label="Secciones">
+                <a href="index.html" class="icono icono-Form_ind">
+                    <span>Menu Principal</span>
+                </a>
+            </nav>
+        </div>
+
+
+
+        <div class="principal">
+            <form action="#" method="post">
+                
+                <div class="Titulo">
+                    <h1>Pedidos Individuales</h1>
+                </div>
+
+                <div class="secciones">
+                    <label for="colegio">Colegio</label>
+                    <select id="colegio" name="colegio" required>
+                        <option value="NONE">          (no especificado)</option>
+                        <option value="Estrada">       Estrada          </option>
+                        <option value="S. Marcelo">    San Marcelo      </option>
+                        <option value="S. Lucas">      San Lucas        </option>
+                        <option value="Jose Hernandez">Jose Hernandez   </option>
+                    </select>
+                </div>
+
+                <div class="secciones">
+                    <label for="persona">¿Quien eres?</label>
+                    <select id="persona" name="persona" required>
+                        <option value="Tutor">      Padre/Madre/Tutor   </option>
+                        <option value="Alumno">     Alumno              </option>
+                    </select>
+                </div>
+
+                <div class="secciones">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+
+                <div class="secciones">
+                    <label for="telefono">Numero</label>
+                    <input type="number" id="telefono" name="telefono" required>
+                </div>
+
+                <div class="secciones">
+                    <label for="libro">Libro</label>
+                    <select id="libro" name="libro">
+                        <option value="NONE">           ㅤ                </option>
+                    </select>
+                </div>
+
+                <div class="libros_seleccionados">
+                    <p class="lib_sel">Libros seleccionados</p>
+                </div>           
+
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+
+
+        <script src="scripts\enums.js"></script>
+        <script src="scripts\Tags.js"></script>
+        <script src="scripts\Libro.js"></script>
+        <script src="scripts/funciones.js"></script>
+        <script src="scripts\script.js"></script>
+    </body>
+</html>

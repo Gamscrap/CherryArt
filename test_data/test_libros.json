@@ -1,0 +1,137 @@
+{
+    "9781292352251": {
+        "isbn": "9781292352251",
+        "Nombre": "English Code 1 PB",
+        "Img_Path": "none",
+        "Unico": false,
+        "Colegios": {
+            "Estrada": true,
+            "San_Marcelo": false,
+            "San_Lucas": false,
+            "Jose_Hernandez": false
+        },
+        "Tags": {
+            "English_Code": true
+        }
+    },
+    "9781292322711": {
+        "isbn": "9781292322711",
+        "Nombre": "English Code 1 WB",
+        "Img_Path": "none",
+        "Unico": false,
+        "Colegios": {
+            "Estrada": true,
+            "San_Marcelo": false,
+            "San_Lucas": false,
+            "Jose_Hernandez": false
+        },
+        "Tags": {
+            "English_Code": true
+        }
+    },
+    "7703074000239": {
+        "isbn": "7703074000239",
+        "Nombre": "English Code 1 PB + WB",
+        "Img_Path": "none",
+        "Unico": false,
+        "Colegios": {
+            "Estrada": true,
+            "San_Marcelo": false,
+            "San_Lucas": false,
+            "Jose_Hernandez": false
+        },
+        "Tags": {
+            "English_Code": true
+        }
+    },
+    "9781292352312": {
+        "isbn": "9781292352312",
+        "Nombre": "English Code 2 PB",
+        "Img_Path": "none",
+        "Unico": false,
+        "Colegios": {
+            "Estrada": true,
+            "San_Marcelo": false,
+            "San_Lucas": false,
+            "Jose_Hernandez": false
+        },
+        "Tags": {
+            "English_Code": true
+        }
+    },
+    "9781292322742": {
+        "isbn": "9781292322742",
+        "Nombre": "English Code 2 WB",
+        "Img_Path": "none",
+        "Unico": false,
+        "Colegios": {
+            "Estrada": true,
+            "San_Marcelo": false,
+            "San_Lucas": false,
+            "Jose_Hernandez": false
+        },
+        "Tags": {
+            "English_Code": true
+        }
+    },
+    "7703074000240": {
+        "isbn": "7703074000240",
+        "Nombre": "English Code 2 PB + WB",
+        "Img_Path": "none",
+        "Unico": false,
+        "Colegios": {
+            "Estrada": true,
+            "San_Marcelo": false,
+            "San_Lucas": false,
+            "Jose_Hernandez": false
+        },
+        "Tags": {
+            "English_Code": true
+        }
+    },
+    "9781292352329": {
+        "isbn": "9781292352329",
+        "Nombre": "English Code 3 PB",
+        "Img_Path": "none",
+        "Unico": false,
+        "Colegios": {
+            "Estrada": true,
+            "San_Marcelo": false,
+            "San_Lucas": false,
+            "Jose_Hernandez": false
+        },
+        "Tags": {
+            "English_Code": true
+        }
+    },
+    "9781292322773": {
+        "isbn": "9781292322773",
+        "Nombre": "English Code 3 WB",
+        "Img_Path": "none",
+        "Unico": false,
+        "Colegios": {
+            "Estrada": true,
+            "San_Marcelo": false,
+            "San_Lucas": false,
+            "Jose_Hernandez": false
+        },
+        "Tags": {
+            "English_Code": true
+        }
+    },
+    "7703074000241": {
+        "isbn": "7703074000241",
+        "Nombre": "English Code 3 PB + WB",
+        "Img_Path": "none",
+        "Unico": false,
+        "Colegios": {
+            "Estrada": true,
+            "San_Marcelo": false,
+            "San_Lucas": false,
+            "Jose_Hernandez": false
+        },
+        "Tags": {
+            "English_Code": true
+        }
+    }
+}
