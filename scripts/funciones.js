@@ -55,6 +55,75 @@ async function obtenerLibros(Libros) {
     }
 }
 
-function FiltrarLibros(LIBROS_FILTRADOS, LIBROS, FILTRO_COLEGIO, FILTRO_TAGS) {
+function FiltrarLibros(
+        LIBROS_FILTRADOS, 
+        LIBROS, 
+        FILTRO_COLEGIO = {
+            search_type: 0, 
+            ESTRADA: false, 
+            SAN_MARCELO: false, 
+            SAN_LUCAS: false, 
+            JOSE_HERNANDEZ: false
+        }, 
+        FILTRO_TAGS = {
+            search_type: 0,
+            English_Code: false,
+            A4: false,
+            Mini_book: false
+        }
+) {
 
+    //Verificación de Colegios
+    if (!Object.hasOwn(FILTRO_COLEGIO, "search_type")) {
+        FILTRO_COLEGIO.search_type = 0;
+    }
+    if (!Object.hasOwn(FILTRO_COLEGIO, "ESTRADA")) {
+        FILTRO_COLEGIO.ESTRADA = false;
+    }
+    if (!Object.hasOwn(FILTRO_COLEGIO, "SAN_MARCELO")) {
+        FILTRO_COLEGIO.SAN_MARCELO = false;
+    }
+    if (!Object.hasOwn(FILTRO_COLEGIO, "SAN_LUCAS")) {
+        FILTRO_COLEGIO.SAN_LUCAS = false;
+    }
+    if (!Object.hasOwn(FILTRO_COLEGIO, "JOSE_HERNANDEZ")) {
+        FILTRO_COLEGIO.JOSE_HERNANDEZ = false;
+    }
+
+    //Verificación de Tags
+    if (!Object.hasOwn(FILTRO_TAGS, "search_type")) {
+        FILTRO_TAGS.search_type = 0;
+    }
+    if (!Object.hasOwn(FILTRO_COLEGIO, "English_Code")) {
+        FILTRO_COLEGIO.English_Code = false;
+    }
+    if (!Object.hasOwn(FILTRO_COLEGIO, "A4")) {
+        FILTRO_COLEGIO.A4 = false;
+    }
+    if (!Object.hasOwn(FILTRO_COLEGIO, "Mini_book")) {
+        FILTRO_COLEGIO.Mini_book = false;
+    }
+
+    const COLEGIOS = new enum_colegios;
+    const PRIMER_FILTRO = [];
+    const SEGUNDO_FILTRO = [];
+
+
+    //En progreso...
+
+    if (FILTRO_COLEGIO.search_type == 1) {
+        for (let i=0; i<LIBROS.length; i++) {
+            if (LIBROS.at(i).is_available(COLEGIOS.ESTRADA)) {
+                PRIMER_FILTRO.push(LIBROS.at(i));
+            }
+        }
+    }
+
+    if (FILTRO_TAGS.search_type == 1) {
+        for (let i=0; i<LIBROS.length; i++) {
+            if (LIBROS.at(i).is_available(COLEGIOS.ESTRADA)) {
+                PRIMER_FILTRO.push(LIBROS.at(i));
+            }
+        }
+    }
 }
