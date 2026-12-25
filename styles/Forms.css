@@ -9,6 +9,7 @@ body {
 
 .principal {
     place-items: center;
+    align-content: center;
 }
 
 h1 {

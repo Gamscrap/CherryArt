@@ -2,7 +2,7 @@ async function obtenerLibros(Libros) {
     const COLEGIOS = new enum_colegios;
 
     try {
-        const response = await fetch("http://127.0.0.1:5500/test_data/test_libros.json");
+        const response = await fetch("./test_data/test_libros.json");
 
         if (!response.ok) {
             throw new Error("Error HTTP: " + response.status);
@@ -105,9 +105,18 @@ function FiltrarLibros(
     }
 
     const COLEGIO = new enum_colegios;
-    const PRIMER_FILTRO = [];
-    const SEGUNDO_FILTRO = [];
 
+    let num = 0;
+
+    let  bool_1_Base = false;
+    let  bool_2_Base = false;
+
+    if (FILTRO_COLEGIO.search_type == 0) {
+        bool_1 = true;
+    }
+    if (FILTRO_TAGS.search_type == 0) {
+        bool_2 = true;
+    }
 
     //En progreso...
 
@@ -115,80 +124,56 @@ function FiltrarLibros(
     //Si era 1 buscaria cualquier coincidencia en el filtro que elegido (sin importar los falsos)
     //Y si fuese 2 buscaria cualquier coincidencia que tuviera el filtro que eligio y
     //excluyero los que no (buscaria que coincida con un true pero si tuviese otro tag lo excluiria).
+    for (let i=0; i<LIBROS.length; i++) {
+        
+        let bool_1 = false;
+        let bool_2 = false;
 
-    //Se que lo que es mejor en cuanto a optimización es usar un solo bucle, por ahora quiero
-    //Que este organizado y funcione y despues lo optimizo.
-    if (FILTRO_COLEGIO.search_type == 1) {
-        for (let i=0; i<LIBROS.length; i++) {
+        bool_1 = bool_1_Base
+        bool_2 = bool_2_Base;
+        
+        if (FILTRO_COLEGIO.ESTRADA == true) {
+            if (LIBROS.at(i).is_available(COLEGIO.ESTRADA)) {
+                bool_1 = true;
+            }
+        } 
+        if (FILTRO_COLEGIO.SAN_MARCELO == true) {
+            if (LIBROS.at(i).is_available(COLEGIO.SAN_MARCELO)) {
+                bool_1 = true;
+            }                
+        }
+        if (FILTRO_COLEGIO.SAN_LUCAS == true) {
+            if (LIBROS.at(i).is_available(COLEGIO.SAN_LUCAS)) {
+                bool_1 = true;
+            }
+        }
+        if (FILTRO_COLEGIO.JOSE_HERNANDEZ == true) {
+            if (LIBROS.at(i).is_available(COLEGIO.JOSE_HERNANDEZ)) {
+                bool_1 = true;
+            }
+        }
+        if (FILTRO_TAGS.English_Code == true) {
+            if (LIBROS.at(i).is_tag(0)) {
+                bool_2 = true;
+            }
+        }
+        if (FILTRO_TAGS.A4 == true) {
+            if (LIBROS.at(i).is_tag(1)) {
+                bool_2 = true;
+            }
+        }
+        if (FILTRO_TAGS.Mini_book == true) {
+            if (LIBROS.at(i).is_tag(2)) {
+                bool_2 = true;
+            }
+        }
 
-            if (FILTRO_COLEGIO.ESTRADA == true) {
-                if (LIBROS.at(i).is_available(COLEGIO.ESTRADA)) {
-                    PRIMER_FILTRO.push(LIBROS.at(i));
-                }
-            }
-            if (FILTRO_COLEGIO.SAN_MARCELO == true) {
-                if (LIBROS.at(i).is_available(COLEGIO.SAN_MARCELO)) {
-                    PRIMER_FILTRO.push(LIBROS.at(i));
-                }                
-            }
-            if (FILTRO_COLEGIO.SAN_LUCAS == true) {
-                if (LIBROS.at(i).is_available(COLEGIO.SAN_LUCAS)) {
-                    PRIMER_FILTRO.push(LIBROS.at(i));
-                }
-            }
-            if (FILTRO_COLEGIO.JOSE_HERNANDEZ == true) {
-                if (LIBROS.at(i).is_available(COLEGIO.JOSE_HERNANDEZ)) {
-                    PRIMER_FILTRO.push(LIBROS.at(i));
-                }
-            }
-
+        if (bool_1 == true && bool_2 == true) {
+            let LIB = LIBROS.at(i);
+            LIBROS_FILTRADOS.push(LIB);
+            num++;
         }
     }
 
-    if (FILTRO_TAGS.search_type == 1) {
-        for (let i=0; i<LIBROS.length; i++) {
-            if (FILTRO_TAGS.English_Code == true) {
-                if (LIBROS.at(i).is_tag(0)) {
-                    SEGUNDO_FILTRO.push(LIBROS.at(i));
-                }
-            }
-            if (FILTRO_TAGS.A4 == true) {
-                if (LIBROS.at(i).is_tag(1)) {
-                    SEGUNDO_FILTRO.push(LIBROS.at(i));
-                }
-            }
-            if (FILTRO_TAGS.Mini_book == true) {
-                if (LIBROS.at(i).is_tag(2)) {
-                    SEGUNDO_FILTRO.push(LIBROS.at(i));
-                }
-            }
-        }
-    }
-
-    if (FILTRO_COLEGIO.search_type == 1) {
-        if (FILTRO_TAGS.search_type == 1) {
-            let MAYOR = [];
-            let MENOR = [];
-            if (PRIMER_FILTRO.length > SEGUNDO_FILTRO.length) {
-                MAYOR = PRIMER_FILTRO;
-                MENOR = SEGUNDO_FILTRO;
-            } else {
-                MAYOR = SEGUNDO_FILTRO;
-                MENOR = PRIMER_FILTRO;
-            }
-
-            for (let i = 0; i < MAYOR.length; i++) {
-                for (let t = 0; t < MENOR.length; t++) {
-                    // Sabes pensandolo mejor deberias hacer todo dentro de un mismo bucle.
-                }
-            }
-
-
-        } else if (FILTRO_TAGS.search_type == 0) {
-            for (let i = 0; i < PRIMER_FILTRO.length; i++) {
-                LIBROS_FILTRADOS.push(PRIMER_FILTRO.at(i));
-            }
-        }
-    }
 
 }

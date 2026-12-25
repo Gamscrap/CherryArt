@@ -1,3 +1,4 @@
 {
-    "workbench.editor.alwaysShowEditorActions": true
+    "workbench.editor.alwaysShowEditorActions": true,
+    "liveServer.settings.port": 5501
 }
