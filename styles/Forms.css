@@ -26,8 +26,7 @@ label {
 
 input,
 textarea,
-select,
-button {
+select {
     box-sizing: border-box;
     width: 100%;
     margin-top: 6px;
@@ -39,20 +38,6 @@ textarea {
     min-height: 100px;
     resize: vertical;
 }
-
-button {
-    margin-top: 20px;
-    border: 0;
-    border-radius: 4px;
-    background: #2563eb;
-    color: white;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #1d4ed8;
-}
-
 
 form {
     width: min(650px, calc(100% - 40px));
@@ -89,8 +74,6 @@ p.lib_sel {
     font-weight: bold;
 }
 
-
-
 .links {
     place-items: left;
 }
@@ -113,4 +96,34 @@ p.lib_sel {
 .icono:focus-visible {
     outline: 3px solid #1b4332;
     outline-offset: 3px;
+}
+
+.Add {
+    background: #537cd4;
+    box-sizing: border-box;
+    border: 0;
+    width: 25%;
+    padding: 3px;
+}
+
+.Add:hover {
+    background: #1d4ed8;
+}
+
+.END {
+    margin-top: 20px;
+    border: 0;
+    border-radius: 4px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    font: inherit;
+}
+
+.END:hover {
+    background: #1d4ed8;
 }

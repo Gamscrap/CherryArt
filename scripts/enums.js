@@ -3,11 +3,13 @@ class enum_colegios {
     #SAN_MAR = 1;
     #SAN_LUC = 2;
     #JOSE_HER = 3;
+    #_NONE = -1;
 
     ESTRADA = this.#ES;
     SAN_MARCELO = this.#SAN_MAR;
     SAN_LUCAS = this.#SAN_LUC;
     JOSE_HERNANDEZ = this.#JOSE_HER;
+    NONE = this.#_NONE;
 
     constructor() {
         Object.freeze(this);
