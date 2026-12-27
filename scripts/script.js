@@ -6,8 +6,7 @@ async function main() {
     const doc_ENVIAR = document.getElementById('END');
     const Button_Add = document.getElementById('Add');
     const LibrosSeleccionados = document.getElementById('libros_seleccionados');
-    const Test = document.createElement('p');
-    Test.textContent = "test";
+    const pepe = document.getElementById('pepe');
 
     const Libros = [];
     await async_obtenerLibros_ISBN(Libros);
@@ -24,7 +23,10 @@ async function main() {
 
     let Colegio_Index = 0;
     let Lib_selected = 0;
+    let Lib_info = new Libro;
 
+    //Esto devuelve un evento para colegios, para que se carge el desplegable de libros dependiendo que colegio
+    //esta seleccionado.
     Colegio_Index = await async_CargarDesplegableLibros(
         desplegableColegios,
         desplegableLibros,
@@ -36,15 +38,57 @@ async function main() {
 
     desplegableLibros.addEventListener('change', (event) => {
         Lib_selected = event.currentTarget.value;
-        console.log(Colegio_Index);
-        console.log(Lib_selected);
+        const isbnBuscado = Lib_selected;
+
+        Lib_info = null;
+
+        async_BuscarLibro_ISBN(isbnBuscado).then((libro) => {
+
+            // Comprobamos que siga seleccionado el mismo libro
+            if (Lib_selected === isbnBuscado) {
+                Lib_info = libro;
+            }
+
+        }).catch((error) => {
+            console.error("Error al buscar el libro:", error);
+        });
     });
 
-    Button_Add.addEventListener('click', (event) => {
-        if (Lib_selected != 0) {
-            LibrosSeleccionados.appendChild(Test);
-            console.log("aqui");
+
+    const LIBROS_SELECCIONADOS = new Map();
+
+    Button_Add.addEventListener('click', () => {
+        if (Lib_selected != 0 && Lib_info != null) {
+            
+            let Lib_exist = false;
+            if (LIBROS_SELECCIONADOS.has(Lib_info.get_isbn())) {
+                let save = [];                
+                save = LIBROS_SELECCIONADOS.get(Lib_info.get_isbn());                
+                save[1]++;
+                save[0].childNodes.item(0).childNodes.item(1).textContent = "x" + save.at(1);
+                LIBROS_SELECCIONADOS.set(Lib_info.get_isbn(), save);
+                Lib_exist = true;
+
+            } else {
+                let isbn = Lib_info.get_isbn();
+                LIBROS_SELECCIONADOS.set(Lib_info.get_isbn(), [Lib_info.TABLE, 1]); 
+                //El primer valor es el elemento y el segundo la cantidad
+
+                Lib_info.buttons_event(0, LIBROS_SELECCIONADOS, isbn, LibrosSeleccionados);
+                Lib_info.buttons_event(1, LIBROS_SELECCIONADOS, isbn, LibrosSeleccionados);
+            }            
+
+            let arr = [];
+            arr = LIBROS_SELECCIONADOS.get(Lib_info.get_isbn());
+
+            if (!Lib_exist) {
+                LibrosSeleccionados.appendChild(arr.at(0));
+            }
         }
+    });
+
+    pepe.addEventListener('click', (ev) => {
+        console.log(LIBROS_SELECCIONADOS);
     });
 }
 

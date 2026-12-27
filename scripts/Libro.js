@@ -8,12 +8,18 @@ class Libro {
     #_Colegios = new enum_colegios_bool;
 
     #_HTML_document = document.createElement('option');
+    #_HTML_Table = document.createElement('table');
+    #_HTML_BASE_Table = document.createElement('table');
 
     //public
     set_isbn(isbn){
         if (isbn > 999999999999 & isbn < 10000000000000) {
             this._isbn = isbn;
             this.#_HTML_document.value = this._isbn;
+            this.UpdateTable(this.#_HTML_Table);
+            this.UpdateTable(this.#_HTML_BASE_Table);
+
+            //Probalemente en un futuro haga que isbn sea un string.
         }
         if (isbn <= 0) {
             this._isbn = isbn;
@@ -24,6 +30,8 @@ class Libro {
     set_nombre(nombre){
         this._nombre = nombre;
         this.#_HTML_document.textContent = nombre;
+        this.UpdateTable(this.#_HTML_Table);
+        this.UpdateTable(this.#_HTML_BASE_Table);
     }
     set_img_id(path) {
         this._img_id = path;
@@ -39,10 +47,9 @@ class Libro {
     get_img_path(){
         return this._img_id;
     }
-    get_ELEMENT() {
-        return this.#_HTML_document;
-    }
-    ELEMENT = this.get_ELEMENT();
+    ELEMENT = this.#_HTML_document;
+    TABLE = this.#_HTML_Table;
+    BASE_TABLE = this.#_HTML_BASE_Table;
 
     is_unique(){
         return this._unico;
@@ -125,6 +132,78 @@ class Libro {
                 console.error("Error al comprobar colegio");
             break;
         }
+    }
+
+    constructor() {
+        this.#init_table(this.#_HTML_BASE_Table);
+        this.#init_table(this.#_HTML_Table);
+    }
+    #init_table(table){
+        table.appendChild(document.createElement('tr'));
+        table.childNodes.item(0).appendChild(document.createElement('td'));
+        table.childNodes.item(0).childNodes.item(0).appendChild(document.createElement('option'));
+        table.childNodes.item(0).appendChild(document.createElement('td'));
+        table.childNodes.item(0).childNodes.item(1).textContent = "x1";
+        table.childNodes.item(0).appendChild(document.createElement('td'));
+        table.childNodes.item(0).childNodes.item(2).appendChild(document.createElement('label'));
+        table.childNodes.item(0).childNodes.item(2).childNodes.item(0).setAttribute('class', "plus");
+        table.childNodes.item(0).childNodes.item(2).childNodes.item(0).textContent = "+";
+        table.childNodes.item(0).appendChild(document.createElement('td'));
+        table.childNodes.item(0).childNodes.item(3).appendChild(document.createElement('label'));
+        table.childNodes.item(0).childNodes.item(3).childNodes.item(0).setAttribute('class', "less")
+        table.childNodes.item(0).childNodes.item(3).childNodes.item(0).textContent = "-";
+    }
+
+    buttons_event(button = 0, map, isbn, LibrosList) {
+        if (button != 0) {
+            if (button != 1) {
+                console.error("error al cargar el evento boton");
+                return;
+            }
+        }
+        const arr = map.get(isbn);
+        let id = button + 2;
+        let operacion = 0;
+        if (id == 2) {operacion = 1};
+        if (id == 3) {operacion = -1};
+
+        this.#_HTML_Table.childNodes.item(0).childNodes.item(id).childNodes.item(0).addEventListener('click', (event) => {
+            let table = arr.at(0);
+            let isbn = table.childNodes.item(0).childNodes.item(0).childNodes.item(0).value;
+            let cant = arr.at(1) + operacion;
+            arr.splice(1,1);
+            arr.splice(0,1);
+            
+
+            table.childNodes.item(0).childNodes.item(1).textContent = "x" + cant;
+            arr.push(table);
+            arr.push(cant);
+                    
+            if (arr.at(1) <= 0) {
+                let lib = document.createElement('section');
+                map.delete(isbn);
+                for(let i=3; i<=LibrosList.children.length+1; i++) {
+                    if (LibrosList.childNodes.item(i).childNodes.item(0).childNodes.item(0).childNodes.item(0).value = isbn) {
+                        console.log(LibrosList.childNodes.item(i));
+                        console.log(this.#_HTML_Table);
+                        LibrosList.removeChild(LibrosList.childNodes.item(i));
+                        this.#ResetTable();
+                        break;
+                    }                    
+                }
+            }
+        });
+    }
+
+    UpdateTable(TABLE) {
+        TABLE.childNodes.item(0).childNodes.item(0).childNodes.item(0).textContent = this._nombre;
+        TABLE.childNodes.item(0).childNodes.item(0).childNodes.item(0).value = this._isbn;
+    }
+
+    #ResetTable() {
+        this.#_HTML_Table.deleteRow(0);
+        this.#init_table(this.#_HTML_Table);
+        this.UpdateTable(this.#_HTML_Table);
     }
 
 }
