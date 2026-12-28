@@ -1,3 +1,9 @@
+// @ts-check
+
+/**
+ * Agrega todos los libros aun array de objetos Libro
+ * @param {Array<Libro>} Libros
+ */
 async function async_obtenerLibros(Libros) {
     //Funcion en desuso por ahora
     //La reemplaze por async_obtenerLibros_ISBN() que guarda solo los ISBN en lugar de los objetos perse
@@ -17,37 +23,41 @@ async function async_obtenerLibros(Libros) {
         const arrayLibros = Object.values(libros);
 
         for (let i = 0; i < arrayLibros.length; i++) {
-            Libros.push(new Libro);
-            Libros.at(i).set_nombre(arrayLibros.at(i).Nombre);
-            Libros.at(i).set_isbn(arrayLibros.at(i).isbn);
-            Libros.at(i).set_img_id(arrayLibros.at(i).Img_Path);
+            Libros.push(new Libro(arrayLibros.at(i).isbn, arrayLibros.at(i).Nombre));
+
+            let Datos = Libros.at(i);
+            if (Datos == undefined) {
+                return;
+            }
+
+            Datos.set_img_id(arrayLibros.at(i).Img_Path);
 
             if (arrayLibros.at(i).Colegios.Estrada == true) {
-                Libros.at(i).set_colegio(COLEGIOS.ESTRADA);
+                Datos.set_colegio(COLEGIOS.ESTRADA);
             }
             if (arrayLibros.at(i).Colegios.San_Marcelo == true) {
-                Libros.at(i).set_colegio(COLEGIOS.SAN_MARCELO);
+                Datos.set_colegio(COLEGIOS.SAN_MARCELO);
             }
             if (arrayLibros.at(i).Colegios.San_Lucas == true) {
-                Libros.at(i).set_colegio(COLEGIOS.SAN_LUCAS);
+                Datos.set_colegio(COLEGIOS.SAN_LUCAS);
             }
             if (arrayLibros.at(i).Colegios.Jose_Hernandez == true) {
-                Libros.at(i).set_colegio(COLEGIOS.JOSE_HERNANDEZ);
+                Datos.set_colegio(COLEGIOS.JOSE_HERNANDEZ);
             }
 
             if (Object.hasOwn(arrayLibros.at(i).Tags, "English_Code")) {
                 if (arrayLibros.at(i).Tags.English_Code == true) {
-                    Libros.at(i).set_tag(0);
+                    Datos.set_tag(0);
                 }
             }
             if (Object.hasOwn(arrayLibros.at(i).Tags, "A4")) {
                 if (arrayLibros.at(i).Tags.A4 == true) {
-                    Libros.at(i).set_tag(1);
+                    Datos.set_tag(1);
                 }
             }
             if (Object.hasOwn(arrayLibros.at(i).Tags, "Mini_book")) {
                 if (arrayLibros.at(i).Tags.Mini_book == true) {
-                    Libros.at(i).set_tag(2);
+                    Datos.set_tag(2);
                 }
             }
         }
@@ -60,6 +70,24 @@ async function async_obtenerLibros(Libros) {
     }
 }
 
+/**
+ * Filtra todos los libros de un array y los guarda en otro
+ * @param {Array<String>} LIBROS_FILTRADOS - ISBN de los libros filtrados.
+ * @param {Array<String>} LIBROS - ISBN de los libros.
+ * @param {*} FILTRO_COLEGIO - {
+            search_type: tipo de busqueda (0, ninguno; 1, estricta), 
+            ESTRADA: bool, 
+            SAN_MARCELO: bool, 
+            SAN_LUCAS: bool, 
+            JOSE_HERNANDEZ: bool
+        }
+ * @param {*} FILTRO_TAGS - {
+            search_type: tipo de busqueda (0, ninguno; 1, estricta),
+            English_Code: bool,
+            A4: bool,
+            Mini_book: bool
+        }
+ */
 async function async_FiltrarLibros(
         LIBROS_FILTRADOS, 
         LIBROS, 
@@ -131,7 +159,7 @@ async function async_FiltrarLibros(
     //Y si fuese 2 buscaria cualquier coincidencia que tuviera el filtro que eligio y
     //excluyero los que no (buscaria que coincida con un true pero si tuviese otro tag lo excluiria).
     for (let i=0; i<LIBROS.length; i++) {
-        const LIB = await async_BuscarLibro_ISBN(LIBROS.at(i));
+        const LIB = await async_BuscarLibro_ISBN(String(LIBROS.at(i)));
 
         let bool_1 = false;
         let bool_2 = false;
@@ -181,12 +209,15 @@ async function async_FiltrarLibros(
             num++;
         }
     }
-
 }
 
+/**
+ * Busca un Libro en base a su ISBN y devuelve un objeto Libro
+ * @param {String} ISBN - ISBN.
+ * @returns {Promise<Libro>}
+ */
 async function async_BuscarLibro_ISBN(ISBN){
-    const LIB = new Libro;
-    const ID = "I" + String(ISBN);
+    const ID = "I" + ISBN;
     const COLEGIOS = new enum_colegios;
 
     try {
@@ -199,9 +230,8 @@ async function async_BuscarLibro_ISBN(ISBN){
         
         if (Object.hasOwn(libros_json, ID)) {
             const lib_J = libros_json[ID];
-        
-            LIB.set_nombre(lib_J.Nombre);
-            LIB.set_isbn(lib_J.isbn);
+
+            const LIB = new Libro(lib_J.isbn, lib_J.Nombre);
             LIB.set_img_id(lib_J.Img_Path);
 
             if (lib_J.Colegios.Estrada == true) {
@@ -232,23 +262,19 @@ async function async_BuscarLibro_ISBN(ISBN){
                     LIB.set_tag(2);
                 }
             }
+            return LIB;
         } else {
             console.error("Algo salio mal al buscar el libro con el ISBN " + ISBN);
         }
     } catch (error) {
         console.error("No se pudo obtener el libro:", error);
     }
-
-    return LIB;
+    throw new Error("No se encontró el libro solicitado");
 }
-
-async function async_DesplegableLibros(LIBROS, DESPLEGABLE) {
-    for (let i = 0; i < LIBROS.length; i++) {
-        let LIB = await async_BuscarLibro_ISBN(LIBROS.at(i));
-        DESPLEGABLE.appendChild(LIB.ELEMENT);                    
-    }    
-}
-
+/**
+ * Agrega todos los libros aun array de string (solo guarda los ISBN)
+ * @param {Array<String>} Libros
+ */
 async function async_obtenerLibros_ISBN(Libros) {
     const COLEGIOS = new enum_colegios;
 
@@ -265,52 +291,8 @@ async function async_obtenerLibros_ISBN(Libros) {
         for (let i = 0; i < arrayLibros.length; i++) {
             Libros.push(arrayLibros.at(i).isbn);
         }
-        
-
-        //console.log(Libros[0]);
 
     } catch (error) {
         console.error("No se pudo obtener el libro:", error);
     }
-}
-
-
-async function async_CargarDesplegableLibros(
-    DESPLEGABLE_COLEGIO,
-    DESPLEGABLE_LIBROS,
-    ESTRADA,
-    SAN_MARCELO,
-    SAN_LUCAS,
-    JOSE_HERNANDEZ
-
-) {
-    const COLEGIOS = new enum_colegios;
-    const opt = document.createElement('option');
-    opt.textContent = "           ㅤ                ";
-    opt.value = "none";
-    let Colegio_Index = 0;
-
-    DESPLEGABLE_COLEGIO.addEventListener('change', (event) => {
-        DESPLEGABLE_LIBROS.replaceChildren(opt);
-        Colegio_Index = event.currentTarget.value -1;
-
-        switch (Colegio_Index) {
-            case 0:
-                async_DesplegableLibros(ESTRADA, DESPLEGABLE_LIBROS);
-            break;
-            case COLEGIOS.SAN_MARCELO:
-                async_DesplegableLibros(SAN_MARCELO, DESPLEGABLE_LIBROS);
-            break;
-            case COLEGIOS.SAN_LUCAS:
-                async_DesplegableLibros(SAN_LUCAS, DESPLEGABLE_LIBROS);
-            break;
-            case COLEGIOS.JOSE_HERNANDEZ:
-                async_DesplegableLibros(JOSE_HERNANDEZ, DESPLEGABLE_LIBROS);
-            break;
-        }
-    });
-
-    return Colegio_Index;
-    //Originalmente esto estaba en srcript.js,
-    //Lo tuve que mover aca para ponerle un await, debido a que queria asegurarme de obtener correctamente un valor especifico
 }

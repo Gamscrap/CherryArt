@@ -7,17 +7,38 @@ class Libro {
     #_Tags = new Book_Tags;
     #_Colegios = new enum_colegios_bool;
 
-    #_HTML_document = document.createElement('option');
+    #_HTML_Option = document.createElement('option');
     #_HTML_Table = document.createElement('table');
-    #_HTML_BASE_Table = document.createElement('table');
 
-    //public
-    set_isbn(isbn){
-        if (isbn > 999999999999 & isbn < 10000000000000) {
+    /**
+    * @param {number} isbn
+    * @param {String} nombre
+    */
+    constructor(isbn, nombre) {
+        this.#init_table(this.#_HTML_Table);
+        this.#init_isbn(isbn);
+        this.#init_nombre(nombre);
+    }
+    #init_table(table){
+        table.appendChild(document.createElement('tr'));
+        table.childNodes.item(0).appendChild(document.createElement('td'));
+        table.childNodes.item(0).childNodes.item(0).appendChild(document.createElement('option'));
+        table.childNodes.item(0).appendChild(document.createElement('td'));
+        table.childNodes.item(0).childNodes.item(1).textContent = "x1";
+        table.childNodes.item(0).appendChild(document.createElement('td'));
+        table.childNodes.item(0).childNodes.item(2).appendChild(document.createElement('label'));
+        table.childNodes.item(0).childNodes.item(2).childNodes.item(0).setAttribute('class', "plus");
+        table.childNodes.item(0).childNodes.item(2).childNodes.item(0).textContent = "+";
+        table.childNodes.item(0).appendChild(document.createElement('td'));
+        table.childNodes.item(0).childNodes.item(3).appendChild(document.createElement('label'));
+        table.childNodes.item(0).childNodes.item(3).childNodes.item(0).setAttribute('class', "less")
+        table.childNodes.item(0).childNodes.item(3).childNodes.item(0).textContent = "-";
+    }
+    #init_isbn(isbn){
+    if (isbn > 999999999999 & isbn < 10000000000000) {
             this._isbn = isbn;
-            this.#_HTML_document.value = this._isbn;
+            this.#_HTML_Option.value = this._isbn;
             this.UpdateTable(this.#_HTML_Table);
-            this.UpdateTable(this.#_HTML_BASE_Table);
 
             //Probalemente en un futuro haga que isbn sea un string.
         }
@@ -27,12 +48,17 @@ class Libro {
             //Para especificar que estamos vendiendo un libro que no tiene isbn
         }
     }
-    set_nombre(nombre){
+    #init_nombre(nombre){
         this._nombre = nombre;
-        this.#_HTML_document.textContent = nombre;
+        this.#_HTML_Option.textContent = nombre;
         this.UpdateTable(this.#_HTML_Table);
-        this.UpdateTable(this.#_HTML_BASE_Table);
     }
+
+
+     /**
+    * @param {String} path
+    */
+    //public
     set_img_id(path) {
         this._img_id = path;
         //Esto tengo la idea de que tenga la ruta donde esta la imagen más que la imagen perse.
@@ -47,14 +73,18 @@ class Libro {
     get_img_path(){
         return this._img_id;
     }
-    ELEMENT = this.#_HTML_document;
+    get_ELEMENT(){
+        return this.#_HTML_Option;
+    }
     TABLE = this.#_HTML_Table;
-    BASE_TABLE = this.#_HTML_BASE_Table;
 
     is_unique(){
         return this._unico;
     }
     
+    /**
+    * @param {number} swit
+    */
     set_tag(swit){
         switch (swit) {
             case 0:
@@ -71,7 +101,10 @@ class Libro {
                 console.error("Error al setear colegio");
             break;
         }
-    }    
+    }
+    /**
+    * @param {number} swit
+    */
     is_tag(swit){
         switch (swit) {
             case 0:
@@ -91,7 +124,9 @@ class Libro {
     }
 
 
-
+    /**
+    * @param {number} swit
+    */
     set_colegio(swit){
         switch (swit) {
             case 0:
@@ -112,7 +147,9 @@ class Libro {
             break;
         }
     }    
-
+    /**
+    * @param {number} swit
+    */
     is_available(swit){
         switch (swit) {
             case 0:
@@ -134,26 +171,12 @@ class Libro {
         }
     }
 
-    constructor() {
-        this.#init_table(this.#_HTML_BASE_Table);
-        this.#init_table(this.#_HTML_Table);
-    }
-    #init_table(table){
-        table.appendChild(document.createElement('tr'));
-        table.childNodes.item(0).appendChild(document.createElement('td'));
-        table.childNodes.item(0).childNodes.item(0).appendChild(document.createElement('option'));
-        table.childNodes.item(0).appendChild(document.createElement('td'));
-        table.childNodes.item(0).childNodes.item(1).textContent = "x1";
-        table.childNodes.item(0).appendChild(document.createElement('td'));
-        table.childNodes.item(0).childNodes.item(2).appendChild(document.createElement('label'));
-        table.childNodes.item(0).childNodes.item(2).childNodes.item(0).setAttribute('class', "plus");
-        table.childNodes.item(0).childNodes.item(2).childNodes.item(0).textContent = "+";
-        table.childNodes.item(0).appendChild(document.createElement('td'));
-        table.childNodes.item(0).childNodes.item(3).appendChild(document.createElement('label'));
-        table.childNodes.item(0).childNodes.item(3).childNodes.item(0).setAttribute('class', "less")
-        table.childNodes.item(0).childNodes.item(3).childNodes.item(0).textContent = "-";
-    }
-
+    /**
+    * @param {number} button
+    * @param {Map} map
+    * @param {number} isbn
+    * @param {HTMLElement} LibrosList
+    */
     buttons_event(button = 0, map, isbn, LibrosList) {
         if (button != 0) {
             if (button != 1) {
