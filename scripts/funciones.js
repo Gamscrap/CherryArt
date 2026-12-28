@@ -205,7 +205,7 @@ async function async_FiltrarLibros(
 
         
         if (bool_1 == true && bool_2 == true) {
-            LIBROS_FILTRADOS.push(LIB.get_isbn());
+            LIBROS_FILTRADOS.push(String(LIB.get_isbn()));
             num++;
         }
     }

@@ -40,7 +40,7 @@ async function main() {
 
     let Int_Colegio_Index = 0; //[tipo de dato o clase]_[nombre]...
     let Int_Lib_selected = 0;
-    let Libro_Lib_info = new Libro(-1,"");
+    let Libro_Lib_info = new Libro("0","undefined");
 
     //Esto devuelve un evento para colegios, para que se carge el desplegable de libros dependiendo que colegio
     //esta seleccionado.
@@ -55,14 +55,15 @@ async function main() {
 
     
     DOM_select_libro_desplegable.addEventListener('change', (event) => {
-        // @ts-ignore
-        Int_Lib_selected = event.currentTarget.value;
+        if (!(event.currentTarget instanceof HTMLSelectElement)) {
+            throw new TypeError("Se esperaba un elemento SELECT");
+        }
+        Int_Lib_selected = Number(event.currentTarget.value);
 
         const isbnBuscado = String(Int_Lib_selected);
-        // @ts-ignore
-        Libro_Lib_info = null;
 
-        // @ts-ignore
+        Libro_Lib_info = new Libro("0","undefined");
+
         async_BuscarLibro_ISBN(isbnBuscado).then((libro) => {
 
             // Comprobamos que siga seleccionado el mismo libro
@@ -80,7 +81,7 @@ async function main() {
 
     
     DOM_button_Add.addEventListener('click', () => {
-        if (Int_Lib_selected != 0 && Libro_Lib_info != null) {
+        if (Int_Lib_selected != 0 && Libro_Lib_info.get_nombre() != "undefined") {
             
             let Bool_Lib_exist = false;
             if (Map_LIBROS_SELECCIONADOS.has(Libro_Lib_info.get_isbn())) {
@@ -95,6 +96,8 @@ async function main() {
                 let isbn = Libro_Lib_info.get_isbn();
                 Map_LIBROS_SELECCIONADOS.set(Libro_Lib_info.get_isbn(), [Libro_Lib_info.TABLE, 1]); 
                 //El primer valor es el elemento y el segundo la cantidad
+
+                if (isbn == undefined){throw new Error("Error: DOM_button_Add")};
 
                 Libro_Lib_info.buttons_event(0, Map_LIBROS_SELECCIONADOS, isbn, DOM_div_LibrosSeleccionados);
                 Libro_Lib_info.buttons_event(1, Map_LIBROS_SELECCIONADOS, isbn, DOM_div_LibrosSeleccionados);
