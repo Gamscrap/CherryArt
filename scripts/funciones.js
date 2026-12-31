@@ -13,7 +13,7 @@ async function async_obtenerLibros(Libros) {
     const COLEGIOS = new enum_colegios;
 
     try {
-        const response = await fetch("/test_data/test_libros.json");
+        const response = await fetch("./test_data/test_libros.json");
 
         if (!response.ok) {
             throw new Error("Error HTTP: " + response.status);
@@ -221,7 +221,7 @@ async function async_BuscarLibro_ISBN(ISBN){
     const COLEGIOS = new enum_colegios;
 
     try {
-        const response = await fetch("/test_data/test_libros.json");
+        const response = await fetch("./test_data/test_libros.json");
 
         if (!response.ok) {
             throw new Error("Error HTTP: " + response.status);

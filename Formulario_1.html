@@ -10,26 +10,23 @@
     </head>
 
     <body>
-
         <div class="links">
-            <nav class="iconos" aria-label="Secciones">
-                <a href="index.html" class="icono icono-Form_ind">
-                    <span>Menu Principal</span>
-                </a>
-            </nav>
+            <a href="index.html" class="icono">
+                <span>Menu Principal</span>
+            </a>
         </div>
 
 
 
         <div class="principal">
-            <form action="#" method="post">
+            <form action="#" method="post" id="pedido">
                 
                 <div class="Titulo">
                     <h1>Pedidos Individuales</h1>
                 </div>
 
                 <div class="secciones">
-                    <label id="sel_colegio" for="colegio">Colegio</label>
+                    <table id="seccion_Colegio"><tr><td><label id="sel_colegio" for="colegio">Colegio</label></td></tr></table>
                     <select id="colegio" name="colegio" required>
                         <option value=0>   (no especificado)</option>
                         <option value=1>   Estrada          </option>
@@ -40,20 +37,27 @@
                 </div>
 
                 <div class="secciones">
-                    <label for="persona">¿Quien eres?</label>
-                    <select id="persona" name="persona" required>
-                        <option value="Tutor">      Padre/Madre/Tutor   </option>
-                        <option value="Alumno">     Alumno              </option>
-                    </select>
+                    <table id="seccion_Persona"><tr><td><label for="persona" id="valor_persona">¿Quien eres?</label></td></tr></table>
+                    <table>
+                        <tr>
+                            <td><input type="radio" value="Tutor" id="tutor" name="persona"></td>
+                            <td>Padre/Madre/Tutor</td>
+                        </tr>
+                        <tr>
+                            <td><input type="radio" value="Alumno" id="alumno" name="persona"></td>
+                            <td>Alumno</td>
+                        </tr>
+                    </table>
                 </div>
 
                 <div class="secciones">
-                    <label for="nombre">Nombre</label>
+                    <table id="seccion_Nombre"><tr><td><label for="nombre">Nombre</label></td></tr></table>
+                    
                     <input type="text" id="nombre" name="nombre" required>
                 </div>
 
                 <div class="secciones">
-                    <label for="telefono">Numero</label>
+                    <table id="seccion_Numero"><tr><td><label for="telefono">Numero</label></td></tr></table>                    
                     <input type="number" id="telefono" name="telefono" required>
                 </div>
 
@@ -63,12 +67,10 @@
                         <option value=-1>           ㅤ                </option>
                     </select>
                     <label id="Add" class="Add">Agregar</label>
-                    <p></p>
-                    <label id="pepe" class="Add">test</label>                    
                 </div>
 
                 <div class="libros_seleccionados" id="libros_seleccionados">
-                    <p class="lib_sel">Libros seleccionados</p>
+                    <table id="Seccion_Libros"><tr><td><p class="lib_sel">Libros seleccionados</p></td></tr></table>                    
                 </div>           
 
                 <button type="submit" id="END" class="END">Enviar</button>
@@ -81,6 +83,7 @@
         <script src="scripts\Libro.js"></script>
         <script src="scripts\funciones.js"></script>
         <script src="scripts\funciones_formulario.js"></script>
+        <script src="scripts/Pedido.js"></script>
         <script src="scripts\script.js"></script>
     </body>
 </html>

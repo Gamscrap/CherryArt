@@ -25,6 +25,7 @@ class Libro {
     * @param {HTMLElement} table
     */
     #init_table(table){
+        //table.setAttribute("border", "1");
         table.appendChild(document.createElement('tr'));
         table.childNodes.item(0).appendChild(document.createElement('td'));
         table.childNodes.item(0).childNodes.item(0).appendChild(document.createElement('option'));
@@ -187,7 +188,7 @@ class Libro {
     * @param {number} button
     * @param {Map<String,[HTMLTableElement, number]>} map
     * @param {String} isbn
-    * @param {HTMLElement} LibrosList
+    * @param {HTMLDivElement} LibrosList
     */
     buttons_event(button = 0, map, isbn, LibrosList) {
         if (button != 0) {

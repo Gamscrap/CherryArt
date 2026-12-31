@@ -41,4 +41,66 @@ class enum_colegios_bool {
     SAN_MARCELO = false;
     SAN_LUCAS = false;
     JOSE_HERNANDEZ = false;
+
+
+    /**
+     * @param {Number} iterator
+     */
+    set_value(iterator) {
+        switch(iterator) {
+            case 0:
+                this.ESTRADA = true;
+            break;
+            case 1:
+                this.SAN_MARCELO = true;
+            break;
+            case 2:
+                this.SAN_LUCAS = true;
+            break;
+            case 3:
+                this.JOSE_HERNANDEZ = true;
+            break;
+        }
+    }
+
+    /**
+     * @param {Number} iterator
+     */
+    get_value(iterator) {
+        switch(iterator) {
+            case 0:
+                return this.ESTRADA;
+            break;
+            case 1:
+                return this.SAN_MARCELO;
+            break;
+            case 2:
+                return this.SAN_LUCAS;
+            break;
+            case 3:
+                return this.JOSE_HERNANDEZ;
+            break;
+        }
+    }
+
+    /**
+     * @param {Number} iterator
+     */
+    get_Name(iterator) {
+        switch(iterator) {
+            case 0:
+                return "ESTRADA"
+            break;
+            case 1:
+                return "SAN MARCELO"
+            break;
+            case 2:
+                return "SAN LUCAS";
+            break;
+            case 3:
+                return "JOSE HERNANDEZ;"
+            break;
+        }
+        return "error";
+    }
 }
