@@ -279,7 +279,7 @@ async function async_obtenerLibros_ISBN(Libros) {
     const COLEGIOS = new enum_colegios;
 
     try {
-        const response = await fetch("/test_data/test_libros.json");
+        const response = await fetch("./test_data/test_libros.json");
 
         if (!response.ok) {
             throw new Error("Error HTTP: " + response.status);
