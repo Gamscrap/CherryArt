@@ -1,6 +1,32 @@
 // @ts-check
+"use strict";
+import XlsxPopulate from "xlsx-populate/browser/xlsx-populate.js";
 
 main();
+
+async function descargarEjemploExcel() {
+    const workbook = await XlsxPopulate.fromBlankAsync();
+    const sheet = workbook.sheet(0);
+
+    sheet.cell("A1").value("Nombre");
+    sheet.cell("B1").value("Telefono");
+    sheet.cell("A2").value("Ejemplo");
+    sheet.cell("B2").value("1234567890");
+
+    const blob = await workbook.outputAsync({ type: "blob" });
+    if (!(blob instanceof Blob)) {
+        throw new Error("Error al generar el archivo Excel");
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "ejemplo.xlsx";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 async function main() {
     const DOM_form_pedido = document.getElementById('pedido');
     const DOM_select_colegio_desplegable = document.getElementById('colegio');
