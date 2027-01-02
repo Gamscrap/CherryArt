@@ -1,32 +1,15 @@
 // @ts-check
-"use strict";
-import XlsxPopulate from "xlsx-populate/browser/xlsx-populate.js";
+
+import {
+    async_DesplegableLibros,
+    async_CargarDesplegableLibros,
+    Add_error_form,
+    Remove_error_form,
+    async_exportarPedido
+} from './funciones_formulario.js';
+
 
 main();
-
-async function descargarEjemploExcel() {
-    const workbook = await XlsxPopulate.fromBlankAsync();
-    const sheet = workbook.sheet(0);
-
-    sheet.cell("A1").value("Nombre");
-    sheet.cell("B1").value("Telefono");
-    sheet.cell("A2").value("Ejemplo");
-    sheet.cell("B2").value("1234567890");
-
-    const blob = await workbook.outputAsync({ type: "blob" });
-    if (!(blob instanceof Blob)) {
-        throw new Error("Error al generar el archivo Excel");
-    }
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "ejemplo.xlsx";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 async function main() {
     const DOM_form_pedido = document.getElementById('pedido');
     const DOM_select_colegio_desplegable = document.getElementById('colegio');
@@ -38,6 +21,8 @@ async function main() {
     const DOM_select_libro_desplegable = document.getElementById('libro');    
     const DOM_button_Add = document.getElementById('Add');
     const DOM_div_LibrosSeleccionados = document.getElementById('libros_seleccionados');
+    const DOM_button_enviar = document.getElementById('END');
+    const DOM_estado_pedido = document.getElementById('pedido_estado');
 
     const DOM_table_Secciones_Colegio = document.getElementById('seccion_Colegio');
     const DOM_table_Secciones_Persona = document.getElementById('seccion_Persona');
@@ -59,6 +44,8 @@ async function main() {
         !(DOM_input_telefono instanceof HTMLInputElement) ||
         !(DOM_select_libro_desplegable instanceof HTMLSelectElement) ||
         !(DOM_button_Add instanceof HTMLLabelElement) || //Si este tecnicamente no es un boton pero lo uso como si fuera uno
+        !(DOM_button_enviar instanceof HTMLButtonElement) ||
+        !(DOM_estado_pedido instanceof HTMLParagraphElement) ||
         !(DOM_div_LibrosSeleccionados instanceof HTMLDivElement) ||
         !(DOM_table_Secciones_Colegio instanceof HTMLTableElement) ||
         !(DOM_table_Secciones_Persona instanceof HTMLTableElement) ||
@@ -158,8 +145,12 @@ async function main() {
 
 
     let Pedido_Formulario = null;
-    DOM_form_pedido.addEventListener('submit', (event) =>{
+    let pedidoEnviando = false;
+    DOM_form_pedido.addEventListener('submit', async (event) =>{
         event.preventDefault();        
+        if (pedidoEnviando) {
+            return;
+        }
 
         if (DOM_input_telefono.value.length != 10) {
             Add_error_form(DOM_table_Secciones_Numero, "Numero Invalido");
@@ -211,7 +202,21 @@ async function main() {
         Pedido_Formulario = new Pedido(cole_bool, Person, DOM_input_nombre.value, DOM_input_telefono.value, Map_LIBROS_SELECCIONADOS);
         console.log(Pedido_Formulario);
 
-        async_exportarPedido(Pedido_Formulario);
+        pedidoEnviando = true;
+        DOM_button_enviar.disabled = true;
+        DOM_estado_pedido.textContent = "Guardando pedido en OneDrive...";
+        try {
+            await async_exportarPedido(Pedido_Formulario);
+            DOM_estado_pedido.textContent = "Pedido guardado en OneDrive (pedido.xlsx).";
+        } catch (error) {
+            console.error("Error al exportar el pedido a Excel:", error);
+            DOM_estado_pedido.textContent = error instanceof Error
+                ? `No se pudo guardar el pedido: ${error.message}`
+                : "No se pudo guardar el pedido en OneDrive.";
+        } finally {
+            pedidoEnviando = false;
+            DOM_button_enviar.disabled = false;
+        }
     });
 }
 

@@ -23,6 +23,7 @@
     "vite": "^8.4.6"
   },
   "dependencies": {
+    "@azure/msal-browser": "^5.32.1",
     "xlsx-populate": "^1.21.0"
   }
 }
